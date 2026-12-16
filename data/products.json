@@ -1,0 +1,74 @@
+[
+  {
+    "sku": "PHN-IP15",
+    "name": "iPhone 15",
+    "category": "Smartphones",
+    "priceUsd": 699,
+    "inStock": true,
+    "rating": 4.7,
+    "notes": "128GB, A16 Bionic, USB-C"
+  },
+  {
+    "sku": "PHN-S24",
+    "name": "Samsung Galaxy S24",
+    "category": "Smartphones",
+    "priceUsd": 799,
+    "inStock": true,
+    "rating": 4.6,
+    "notes": "128GB, Dynamic AMOLED 2X"
+  },
+  {
+    "sku": "PHN-PX9",
+    "name": "Google Pixel 9",
+    "category": "Smartphones",
+    "priceUsd": 799,
+    "inStock": true,
+    "rating": 4.7,
+    "notes": "128GB, Tensor G4, Gemini Nano on-device"
+  },
+  {
+    "sku": "LAP-MBA3",
+    "name": "MacBook Air M3",
+    "category": "Laptops",
+    "priceUsd": 1099,
+    "inStock": true,
+    "rating": 4.9,
+    "notes": "13-inch, 16GB RAM, 256GB SSD"
+  },
+  {
+    "sku": "LAP-XPS13",
+    "name": "Dell XPS 13",
+    "category": "Laptops",
+    "priceUsd": 999,
+    "inStock": false,
+    "rating": 4.5,
+    "notes": "13.4-inch FHD+, Intel Core Ultra"
+  },
+  {
+    "sku": "AUD-XM5",
+    "name": "Sony WH-1000XM5",
+    "category": "Audio",
+    "priceUsd": 348,
+    "inStock": true,
+    "rating": 4.8,
+    "notes": "Wireless ANC over-ear headphones"
+  },
+  {
+    "sku": "AUD-APP2",
+    "name": "AirPods Pro 2",
+    "category": "Audio",
+    "priceUsd": 249,
+    "inStock": true,
+    "rating": 4.8,
+    "notes": "USB-C MagSafe case, Adaptive Audio"
+  },
+  {
+    "sku": "WRB-AW10",
+    "name": "Apple Watch Series 10",
+    "category": "Wearables",
+    "priceUsd": 399,
+    "inStock": true,
+    "rating": 4.7,
+    "notes": "42mm GPS, sleep apnea alerts"
+  }
+]

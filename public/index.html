@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your First Tool-Using AI · Product Price Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-card">
+      <div class="hero-top">
+        <div class="eyebrow-row">
+          <span class="eyebrow-label">QUEST 1 · TOOL-USING AI</span>
+          <span class="pill-accent" id="status-pill">GEMINI FUNCTION CALLING</span>
+        </div>
+        <div class="xp-badge" id="model-badge">1 Local Function · Ready</div>
+      </div>
+      <h1 class="hero-title">Your first tool-using AI</h1>
+      <p class="hero-subtitle">
+        Ask any product question below. Watch Gemini decide when to call <code>lookup_product_price</code>, read <code>data/products.json</code> locally, and explain every step of the tool-use loop.
+      </p>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- Left Column: Local Dataset & Tool Declaration -->
+      <aside class="sidebar-col">
+        <section class="panel">
+          <div class="panel-header">
+            <span class="section-label">LOCAL FILE · data/products.json</span>
+            <span class="count-chip" id="catalog-count">0 items</span>
+          </div>
+          <div class="catalog-list" id="catalog-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <span class="section-label">DECLARED FUNCTION</span>
+          </div>
+          <div class="tool-card">
+            <div class="tool-name" id="tool-name">lookup_product_price</div>
+            <p class="tool-desc" id="tool-desc"></p>
+            <pre class="code-block" id="tool-schema"></pre>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Column: Prompt + Answer + Live Tool-Use Loop -->
+      <section class="main-col">
+        <section class="panel ask-panel">
+          <span class="section-label">ASK THE ASSISTANT</span>
+          <form class="ask-form" id="ask-form">
+            <input
+              type="text"
+              id="prompt-input"
+              class="prompt-input"
+              placeholder="e.g. Compare iPhone 15 and Google Pixel 9 prices"
+              autocomplete="off"
+            />
+            <button type="submit" class="primary-cta" id="ask-btn">
+              <span id="ask-btn-label">Run Tool-Use Loop</span>
+            </button>
+          </form>
+
+          <div class="sample-pills" id="sample-pills">
+            <button type="button" class="sample-pill" data-prompt="How much is the iPhone 15?">How much is the iPhone 15?</button>
+            <button type="button" class="sample-pill" data-prompt="Compare Samsung Galaxy S24 and Google Pixel 9">Compare Galaxy S24 vs Pixel 9</button>
+            <button type="button" class="sample-pill" data-prompt="Which laptops are currently in stock?">Which laptops are in stock?</button>
+            <button type="button" class="sample-pill" data-prompt="What is the cheapest audio product you have?">Cheapest audio product?</button>
+          </div>
+        </section>
+
+        <!-- Initial Empty / Loop Overview -->
+        <section class="panel empty-state" id="empty-state">
+          <div class="win-box">
+            <span class="win-label">HOW THE TOOL-USE LOOP WORKS</span>
+            <p class="win-text">
+              The AI cannot open files directly. Instead, it sends a structured <code>functionCall</code> request, your server runs <code>lookup_product_price</code> against <code>data/products.json</code>, and sends the JSON result back so the AI writes a grounded answer.
+            </p>
+          </div>
+          <div class="loop-preview-grid">
+            <div class="preview-card">
+              <span class="step-tag">STEP 01</span>
+              <strong>Prompt + Schema</strong>
+              <p>User question and tool definition are sent to Gemini.</p>
+            </div>
+            <div class="preview-card">
+              <span class="step-tag">STEP 02</span>
+              <strong>AI Picks Tool</strong>
+              <p>Gemini returns a JSON <code>functionCall</code> with arguments.</p>
+            </div>
+            <div class="preview-card">
+              <span class="step-tag">STEP 03</span>
+              <strong>Local Execution</strong>
+              <p>Node.js reads <code>data/products.json</code> and gets the price.</p>
+            </div>
+            <div class="preview-card">
+              <span class="step-tag">STEP 04</span>
+              <strong>Grounded Answer</strong>
+              <p>Gemini receives the JSON result and replies clearly.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading -->
+        <section class="panel loading-state" id="loading-state" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <h3>Running tool-use loop with Gemini...</h3>
+          <p>Sending prompt → awaiting functionCall → reading local catalog → grounding answer.</p>
+        </section>
+
+        <!-- Result & Live Loop Trace -->
+        <section class="panel answer-panel" id="answer-panel" hidden>
+          <div class="answer-header">
+            <span class="section-label">ASSISTANT RESPONSE</span>
+            <div class="meta-chips">
+              <span class="meta-chip" id="answer-model"></span>
+              <span class="meta-chip" id="answer-tools"></span>
+              <span class="meta-chip" id="answer-time"></span>
+            </div>
+          </div>
+          <div class="answer-box" id="answer-text"></div>
+        </section>
+
+        <section class="panel trace-panel" id="trace-panel" hidden>
+          <div class="panel-header">
+            <span class="section-label">TOOL-USE LOOP EXECUTION TRACE</span>
+          </div>
+          <div class="steps-timeline" id="steps-timeline"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
